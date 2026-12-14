@@ -134,14 +134,14 @@ const TONES: Record<DiffRow['lk'], string> = { same: 'text-faint', add: 'text-su
         <template v-for="(group, groupIndex) in rowGroups" :key="groupIndex">
           <template v-if="group.kind === 'rows'">
             <template v-for="(row, rowIndex) in group.rows" :key="`${groupIndex}-${rowIndex}`">
-              <div class="min-w-0 max-sm:break-all px-[13px] font-mono text-[11.5px] leading-[1.85]" :class="TONES[row.lk]">{{ row.left }}</div>
-              <div class="min-w-0 max-sm:break-all border-l border-border px-[13px] font-mono text-[11.5px] leading-[1.85] max-sm:border-l-0" :class="TONES[row.rk]">{{ row.right }}</div>
+              <div class="min-w-0 whitespace-pre-wrap break-all px-[13px] font-mono text-[11.5px] leading-[1.85]" :class="TONES[row.lk]">{{ row.left }}</div>
+              <div class="min-w-0 whitespace-pre-wrap break-all border-l border-border px-[13px] font-mono text-[11.5px] leading-[1.85] max-sm:border-l-0" :class="TONES[row.rk]">{{ row.right }}</div>
             </template>
           </template>
           <template v-else-if="group.expanded">
             <template v-for="(row, rowIndex) in group.rows" :key="`${group.id}-${rowIndex}`">
-              <div class="min-w-0 max-sm:break-all px-[13px] font-mono text-[11.5px] leading-[1.85]" :class="TONES[row.lk]">{{ row.left }}</div>
-              <div class="min-w-0 max-sm:break-all border-l border-border px-[13px] font-mono text-[11.5px] leading-[1.85] max-sm:border-l-0" :class="TONES[row.rk]">{{ row.right }}</div>
+              <div class="min-w-0 whitespace-pre-wrap break-all px-[13px] font-mono text-[11.5px] leading-[1.85]" :class="TONES[row.lk]">{{ row.left }}</div>
+              <div class="min-w-0 whitespace-pre-wrap break-all border-l border-border px-[13px] font-mono text-[11.5px] leading-[1.85] max-sm:border-l-0" :class="TONES[row.rk]">{{ row.right }}</div>
             </template>
             <button
               type="button"
@@ -159,7 +159,7 @@ const TONES: Record<DiffRow['lk'], string> = { same: 'text-faint', add: 'text-su
           >Show {{ group.rows.length }} unchanged lines</button>
         </template>
       </template>
-      <div v-else class="max-sm:break-all px-[13px] py-[10px] font-mono text-[11.5px] leading-[1.85]">
+      <div v-else class="whitespace-pre-wrap break-all px-[13px] py-[10px] font-mono text-[11.5px] leading-[1.85]">
         <div v-for="(row, index) in rows" :key="`a${index}`" :class="TONES[row.rk]">{{ row.right }}</div>
       </div>
     </div>
